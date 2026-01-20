@@ -1,4 +1,5 @@
-import { IsInt, IsNotEmpty, IsString, MaxLength, MinLength } from 'class-validator'
+import { ParseIntPipe } from '@nestjs/common';
+import { IsInt, IsNotEmpty, IsPhoneNumber, IsString, MaxLength, MinLength, Matches } from 'class-validator'
 
 export class RegisterUserDto {
 
@@ -13,10 +14,12 @@ export class RegisterUserDto {
     @IsNotEmpty()
     email: string;
     
-    @IsInt()
-    @MaxLength(20)
+    
     @IsNotEmpty()
-    soDt: number;
+    @IsPhoneNumber('VN')
+    @Matches(/^(0|\+84)[0-9]{9,10}$/, { message: 'Số điện thoại không hợp lệ' })
+    soDt: string;
+    
     
     @MaxLength(250)
     @IsString()

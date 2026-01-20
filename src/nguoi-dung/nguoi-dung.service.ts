@@ -4,7 +4,7 @@ import { JwtService } from '@nestjs/jwt';
 import { LoginUserDto } from './dto/login-user.dto';
 import { RegisterUserDto } from './dto/register-user.dto';
 import * as bcrypt from 'bcrypt';
-import { NguoiDung} from '@prisma/client';
+import { Prisma, NguoiDung} from '@prisma/client';
 
 @Injectable()
 export class NguoiDungService {
@@ -13,10 +13,12 @@ export class NguoiDungService {
 
         async register(dto: RegisterUserDto): Promise<{ accessToken: string }> {
             const existingUser = await this.prisma.nguoiDung.findUnique(
-                { where: { email: dto.email } }
+                { where: 
+                    { email: dto.email } 
+                }
             );
             if (existingUser) {
-            throw new BadRequestException('Người dùng đã có tài khoản');
+                throw new BadRequestException('Người dùng đã có tài khoản');
             }
 
             const hashedPassword = await bcrypt.hash(dto.matKhau, 10); // Salt rounds = 10
@@ -25,9 +27,9 @@ export class NguoiDungService {
                 data: {
                     hoTen: dto.hoTen,
                     email: dto.email,
-                    soDt: dto.soDt,
                     matKhau: hashedPassword,
                     loaiNguoiDung: dto.loaiNguoiDung,
+                    soDt: dto.soDt
                 },
             },
             );
@@ -64,12 +66,18 @@ export class NguoiDungService {
             return this.prisma.nguoiDung.findUnique({ where: { maTaiKhoan: maTaiKhoan } });
         }
 
-        async update(maTaiKhoan: number, data: Prisma.NguoiDungUpdateInput): Promise<NguoiDung> {
-            return this.prisma.nguoiDung.update({ where: { maTaiKhoan: maTaiKhoan }, data: data });
+        async update(maTaiKhoan: number, data: NguoiDung): Promise<NguoiDung> {
+            return this.prisma.nguoiDung.update({ 
+                where: { maTaiKhoan: maTaiKhoan }, 
+                data: data 
+            });
         }
 
         async remove(maTaiKhoan: number) {
-            return this.prisma.nguoiDung.delete({ where: { maTaiKhoan: maTaiKhoan } });
+            return this.prisma.nguoiDung.delete({ 
+                where: { 
+                    maTaiKhoan: maTaiKhoan,
+                } });
         }
 
     }

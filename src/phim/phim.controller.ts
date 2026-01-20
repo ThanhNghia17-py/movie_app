@@ -1,8 +1,8 @@
 import { Controller, Get, Post, Body, Param, Delete, Put, Patch, Query, ParseIntPipe } from '@nestjs/common';
 import { PhimService } from './phim.service';
 import { Prisma } from '@prisma/client';
-//import { CreatePhimDto } from './dto/create-phim.dto';
-//import { UpdatePhimDto } from './dto/update-phim.dto';
+import { CreatePhimDto } from './dto/create-phim.dto';
+import { UpdatePhimDto } from './dto/update-phim.dto';
 
 @Controller('phim')
 export class PhimController {
