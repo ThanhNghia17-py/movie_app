@@ -15,8 +15,7 @@ model NguoiDung {
   loaiNguoiDung String   @db.VarChar(100)
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
-
-  datVe DatVe[]
+  datVe         DatVe[]
 
   @@map("nguoi_dung")
 }

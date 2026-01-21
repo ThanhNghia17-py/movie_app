@@ -1,9 +1,10 @@
 import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
-import { Body, Controller, Post, Get, Request } from '@nestjs/common';
+import { Body, Controller, Post, Get, Request, UseGuards } from '@nestjs/common';
 import { LoginUserDto } from './dto/login-user.dto';
 import { RegisterUserDto } from './dto/register-user.dto';
 import { NguoiDungService } from './nguoi-dung.service';
 import { Public } from 'src/common/decorators/public.decorator';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
 @ApiTags('NguoiDung', 'User Register', 'User Login')
 @Controller('nguoi-dung')
@@ -24,6 +25,7 @@ export class NguoiDungController {
     }
 
     @Get('get-info')
+    @UseGuards(JwtAuthGuard)
     @ApiBearerAuth()
     getInfo(@Request() req: any) {
         return this.nguoiDungService.findOne(req.user.maTaiKhoan);
